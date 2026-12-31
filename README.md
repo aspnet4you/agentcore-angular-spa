@@ -35,17 +35,17 @@ Before running or building the application, update the placeholder values in bot
 ```typescript
 export const environment = {
   production: false,
-  msalConfig: {
-    auth: {
-      clientId: 'YOUR_SPA_CLIENT_ID',
-      authority: 'https://microsoftonline.com',
-      redirectUri: 'http://localhost:4200',
-      postLogoutRedirectUri: 'http://localhost:4200',
-    },
+  entra: {
+    tenantId: 'YOUR_TENANT_ID',
+    spaClientId: 'YOUR_SPA_CLIENT_ID',
+    backendApiScope: 'api://YOUR_BACKEND_API_CLIENT_ID/Agent.Invoke',
+    redirectUri: 'http://localhost:4200',
   },
-  apiConfig: {
-    scopes: ['api://YOUR_BACKEND_API_CLIENT_ID/Agent.Invoke'],
-    uri: 'https://bedrock-agentcore.YOUR_AWS_REGIONabout:sanitized',
+  agentcore: {
+    region: 'us-east-1',
+    runtimeArn:
+      'arn:aws:bedrock-agentcore:YOUR_AWS_REGION:YOUR_AWS_ACCOUNT:runtime/YOUR_AGENTCORE_RUNTIME_ID',
+    qualifier: 'DEFAULT',
   },
 };
 ```
