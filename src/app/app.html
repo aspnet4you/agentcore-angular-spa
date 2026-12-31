@@ -1,0 +1,35 @@
+<header class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a routerLink="/" class="brand">
+        <span class="brand-main">Aspnet4you</span>
+        <span class="brand-divider">|</span>
+        <span class="brand-sub">AgentCore Entra Demo</span>
+      </a>
+
+      <nav class="nav-links">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        <a routerLink="/chat" routerLinkActive="active">Agent Chat</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      @if (isAuthenticated()) {
+        <span class="user-pill">
+          <span class="status-dot"></span>
+          <span class="user-name">{{ userDisplayName() || userEmail() }}</span>
+        </span>
+        <button type="button" class="btn-outline" (click)="logout()">Sign Out</button>
+      } @else {
+        <button type="button" class="btn-signin" (click)="loginRedirect()">
+          <span class="signin-full">Sign In with Entra ID</span>
+          <span class="signin-short">Sign In</span>
+        </button>
+      }
+    </div>
+  </div>
+</header>
+
+<main class="main-container">
+  <router-outlet />
+</main>

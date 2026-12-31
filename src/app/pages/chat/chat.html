@@ -1,0 +1,72 @@
+<section class="chat-shell">
+  <header class="chat-header">
+    <div>
+      <h2>AgentCore Assistant</h2>
+      <span class="session-badge" title="Runtime Session ID">
+        Session: {{ sessionId() }}
+      </span>
+    </div>
+    <button
+      type="button"
+      class="btn-secondary"
+      (click)="startNewSession()"
+      [disabled]="isLoading()"
+    >
+      New Session
+    </button>
+  </header>
+
+  <div class="messages-viewport" role="log" aria-live="polite">
+    @for (msg of messages(); track msg.id) {
+      <article class="message-row" [class]="'role-' + msg.role">
+        <div class="message-bubble">
+          <div class="message-meta">
+            <span class="sender">
+              {{ msg.role === 'user' ? 'You' : msg.role === 'error' ? 'Error' : 'Agent' }}
+            </span>
+            <span class="time">{{ msg.timestamp | date : 'shortTime' }}</span>
+          </div>
+          <div class="message-body">{{ msg.content }}</div>
+        </div>
+      </article>
+    }
+
+    @if (isLoading()) {
+      <article class="message-row role-assistant">
+        <div class="message-bubble typing">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="quick-prompts">
+    @for (prompt of quickPrompts; track prompt) {
+      <button
+        type="button"
+        class="chip"
+        (click)="sendPrompt(prompt)"
+        [disabled]="isLoading()"
+      >
+        {{ prompt }}
+      </button>
+    }
+  </div>
+
+  <form class="composer" (ngSubmit)="sendPrompt()">
+    <textarea
+      rows="2"
+      placeholder="Ask your Entra-authenticated agent... (Enter to send, Shift+Enter for new line)"
+      [ngModel]="draftPrompt()"
+      (ngModelChange)="draftPrompt.set($event)"
+      (keydown)="onKeydown($event)"
+      [disabled]="isLoading()"
+      name="promptInput"
+    ></textarea>
+    <button type="submit" class="btn-primary" [disabled]="!canSend()">
+      {{ isLoading() ? 'Sending...' : 'Send' }}
+    </button>
+  </form>
+</section>

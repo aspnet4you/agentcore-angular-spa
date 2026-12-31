@@ -1,0 +1,162 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">Aspnet4you • Enterprise Identity &amp; AI Architecture Demo</div>
+    <h1>Microsoft Entra ID + Amazon Bedrock AgentCore</h1>
+    <p class="subtitle">
+      End-to-end delegated user authentication, On-Behalf-Of (OBO) token exchange to Microsoft Graph,
+      and tool invocation through Amazon Bedrock AgentCore Gateway with Interceptor Lambda and Weather MCP.
+    </p>
+    <a routerLink="/chat" class="btn-primary">
+      {{ isSignedIn() ? 'Open Agent Chat' : 'Sign In & Launch Chat' }}
+    </a>
+  </section>
+
+  <!-- Architecture Diagram Section -->
+  <section class="diagram-card">
+    <div class="section-header">
+      <h2>End-to-End Token &amp; Execution Flow</h2>
+      <span class="pill">RFC 7523 OBO • AgentCore Gateway • MCP</span>
+    </div>
+
+    <div class="svg-wrapper">
+      <svg viewBox="0 0 980 430" xmlns="http://w3.org" role="img" aria-label="Architecture Flow Diagram">
+        <defs>
+          <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+          </marker>
+          <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+          </marker>
+          <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+          </marker>
+        </defs>
+
+        <!-- AWS Cloud Boundary -->
+        <rect x="315" y="16" width="650" height="398" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4" />
+        <text x="332" y="38" font-size="11" font-weight="700" fill="#475569" letter-spacing="0.06em">AWS CLOUD (us-east-1)</text>
+
+        <!-- 1. Angular SPA -->
+        <rect x="16" y="130" width="220" height="106" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+        <text x="126" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Angular 22 SPA</text>
+        <text x="126" y="174" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0369a1">Hosted on Azure App Services</text>
+        <text x="126" y="192" text-anchor="middle" font-size="11" fill="#1e40af">Signals + MSAL Browser</text>
+        <text x="126" y="210" text-anchor="middle" font-size="10.5" fill="#3b82f6">MsalInterceptor (Bearer JWT)</text>
+
+        <!-- 2. Microsoft Entra ID -->
+        <rect x="16" y="295" width="220" height="96" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+        <text x="126" y="323" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Microsoft Entra ID</text>
+        <text x="126" y="343" text-anchor="middle" font-size="11" fill="#92400e">IdP &amp; OBO Token Endpoint</text>
+        <text x="126" y="361" text-anchor="middle" font-size="10.5" fill="#b45309">Issues SPA &amp; OBO Tokens</text>
+
+        
+        <rect x="335" y="125" width="275" height="115" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+        <text x="472" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Bedrock AgentCore Runtime</text>
+        <text x="472" y="172" text-anchor="middle" font-size="11" fill="#0369a1">Inbound Custom JWT Authorizer</text>
+        <text x="472" y="191" text-anchor="middle" font-size="11" fill="#334155">Strands Agent + @requires_access_token</text>
+        <text x="472" y="210" text-anchor="middle" font-size="10" fill="#64748b">OBO Exchange for Graph &amp; MCP Scopes</text>
+
+        <!-- 4. AgentCore Outbound Auth -->
+        <rect x="335" y="295" width="275" height="96" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+        <text x="472" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">AgentCore Outbound Identity</text>
+        <text x="472" y="341" text-anchor="middle" font-size="11" fill="#92400e">Token Vault (entra-obo-provider)</text>
+        <text x="472" y="359" text-anchor="middle" font-size="10.5" fill="#b45309">RFC 7523 OBO Token Exchange</text>
+
+        <!-- 5. Microsoft Graph API -->
+        <rect x="680" y="52" width="265" height="92" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+        <text x="812" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Microsoft Graph API</text>
+        <text x="812" y="99" text-anchor="middle" font-size="11" fill="#047857">GET /v1.0/me (User Profile)</text>
+        <text x="812" y="117" text-anchor="middle" font-size="10.5" fill="#059669">Scope: User.Read (Delegated)</text>
+
+        <!-- 6. AgentCore Gateway + Interceptor Lambda -->
+        <rect x="680" y="175" width="265" height="102" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" />
+        <text x="812" y="201" text-anchor="middle" font-size="13" font-weight="700" fill="#0c4a6e">AgentCore Gateway</text>
+        <text x="812" y="220" text-anchor="middle" font-size="11" fill="#0369a1">+ Request Interceptor Lambda</text>
+        <text x="812" y="238" text-anchor="middle" font-size="10.5" fill="#334155">Validates MCP JWT &amp; Injects</text>
+        <text x="812" y="253" text-anchor="middle" font-size="10" fill="#0284c7">X-User-Authorization Header</text>
+
+        <!-- 7. Weather MCP Target -->
+        <rect x="680" y="305" width="265" height="90" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
+        <text x="812" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">Weather MCP Server</text>
+        <text x="812" y="351" text-anchor="middle" font-size="11" fill="#5b21b6">Tool: get_city_weather</text>
+        <text x="812" y="369" text-anchor="middle" font-size="10.5" fill="#6d28d9">AWS Lambda MCP Target</text>
+
+        <!-- Arrows & Labels -->
+        <!-- 1. SPA <-> Entra ID -->
+        <line x1="126" y1="236" x2="126" y2="291" stroke="#d97706" stroke-width="1.75" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)" />
+        <text x="134" y="258" font-size="10" font-weight="600" fill="#92400e">1. Auth Code + PKCE</text>
+        <text x="134" y="272" font-size="10" fill="#b45309">User Access JWT</text>
+
+        <!-- 2. SPA -> AgentCore Runtime -->
+        <line x1="236" y1="182" x2="331" y2="182" stroke="#0284c7" stroke-width="1.75" marker-end="url(#arrow-blue)" />
+        <text x="283" y="162" text-anchor="middle" font-size="10" font-weight="600" fill="#0369a1">2. /invocations</text>
+        <text x="283" y="175" text-anchor="middle" font-size="9.5" fill="#475569">Bearer &lt;JWT&gt;</text>
+
+        <!-- 3a. Runtime <-> Outbound Auth -->
+        <line x1="472" y1="240" x2="472" y2="291" stroke="#d97706" stroke-width="1.75" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)" />
+        <text x="480" y="263" font-size="10" font-weight="600" fill="#92400e">3a. GetResourceOauth2Token</text>
+        <text x="480" y="277" font-size="9.5" fill="#b45309">Graph &amp; MCP OBO Tokens</text>
+
+        <!-- 3b. Outbound Auth <-> Entra ID -->
+        <line x1="335" y1="343" x2="240" y2="343" stroke="#d97706" stroke-width="1.75" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)" />
+        <text x="287" y="330" text-anchor="middle" font-size="9.5" font-weight="600" fill="#92400e">3b. RFC 7523 OBO</text>
+        <text x="287" y="357" text-anchor="middle" font-size="9" fill="#b45309">on_behalf_of</text>
+
+        <!-- 4. Runtime -> Microsoft Graph -->
+        <path d="M 610 150 L 645 150 L 645 98 L 676 98" fill="none" stroke="#059669" stroke-width="1.75" marker-end="url(#arrow-emerald)" />
+        <text x="645" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="#047857">4. Graph /me</text>
+        <text x="645" y="114" text-anchor="middle" font-size="9" fill="#059669">Graph OBO Token</text>
+
+        <!-- 5. Runtime -> AgentCore Gateway -->
+        <path d="M 610 212 L 676 212" fill="none" stroke="#0284c7" stroke-width="1.75" marker-end="url(#arrow-blue)" />
+        <text x="645" y="200" text-anchor="middle" font-size="10" font-weight="600" fill="#0369a1">5. MCP Call</text>
+        <text x="645" y="226" text-anchor="middle" font-size="9" fill="#0284c7">MCP OBO Token</text>
+
+        <!-- 6. Gateway -> Weather MCP -->
+        <line x1="812" y1="277" x2="812" y2="301" stroke="#0284c7" stroke-width="1.75" marker-end="url(#arrow-blue)" />
+        <text x="820" y="293" font-size="9.5" font-weight="600" fill="#4c1d95">6. Forward + X-User-Authorization</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Suggested Prompts Section -->
+  <section class="prompts-card">
+    <div class="section-header">
+      <h2>Try Suggested Prompts</h2>
+      <span class="pill-info">Click a prompt to launch Agent Chat</span>
+    </div>
+    <div class="prompts-grid">
+      @for (prompt of suggestedPrompts; track prompt.text) {
+        <a
+          class="prompt-chip"
+          [routerLink]="['/chat']"
+          [queryParams]="{ prompt: prompt.text }"
+        >
+          <span class="prompt-category">{{ prompt.category }}</span>
+          <span class="prompt-text">“{{ prompt.text }}”</span>
+          <span class="prompt-arrow">Ask Agent →</span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <!-- Architecture Step Cards -->
+  <section class="steps-grid">
+    @for (item of flowSteps; track item.step) {
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-number">Step {{ item.step }}</span>
+          <span class="step-flow">{{ item.flow }}</span>
+        </div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <ul>
+          @for (detail of item.details; track detail) {
+            <li>{{ detail }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </section>
+</div>
