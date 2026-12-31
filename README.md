@@ -13,11 +13,17 @@ This front-end demonstrates an identity-anchored, cross-cloud agentic AI workflo
 Prerequisites
 
 • Node.js (v22+ or v24+ recommended)
+
 • Angular CLI (npm install -g @angular/cli)
+
 • Microsoft Entra ID App Registrations:
+
 	• A SPA App Registration configured with Single-Page Application redirect URIs (http://localhost:4200 for local dev and your production domain).
+	
 	• A Backend API App Registration exposing an API scope (e.g., api://<BACKEND_API_CLIENT_ID>/Agent.Invoke) authorized for the SPA client.
+	
 • Amazon Bedrock AgentCore Runtime configured with an inbound JWT authorizer matching your Entra ID tenant issuer and client IDs.
+
 
 Configuration
 
